@@ -85,3 +85,32 @@ External `.gltf` sibling refs not auto-resolved (reported as FAIL);
 canvas texture-conversion quality is browser-dependent; no Windows/Dell
 real-machine or real-GPU FPS test; standalone build does not embed external
 samples (use file picker); identity stays UNKNOWN until a human confirms.
+
+## MUSE-10A — Manifest Parsing & Version Integrity (Issue #1)
+Fixes for the three review risks, on branch
+`fix/muse10a-manifest-version-integrity` (PR for independent review, not
+merged by the implementer):
+- **A. Safe parsing:** `parseManifest` deep-validates nested versions,
+  stats, validation, tags, hashes and the `muse10` extension at runtime;
+  malformed entries are skipped / nested fields dropped with actionable
+  per-entry errors; good entries still import; unknown extension fields
+  are preserved through round-trip.
+- **B. Re-import semantics:** identity is original SHA-256. Exact repeat
+  creates no duplicate entry/version (`upsertImportedEntry` wired into the
+  file-import UI path); same filename + different SHA stays separate;
+  manifest merge no longer matches by name; provenance/metadata preserved.
+- **C. Consistent export:** MUSE-06 `currentVersion` = highest-numbered
+  derivative-bearing version; all top-level version fields derive from
+  that same record; full history + own currentVersion in `muse10` block.
+
+Commands run in the branch working copy:
+- `npx vitest run tests/manifest-integrity.test.ts` — before fix:
+  13 failed / 4 passed (defects proven); after fix: **17/17 passed**.
+- `npm test` — **42/42 passed** (25 existing + 17 new; includes real
+  MUSE-06 parser compatibility tests, sibling code read-only).
+- `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
+
+Not re-run for MUSE-10A: the headless UI verification (`npm run verify`)
+and MUSE-06 UI round-trip — the import UI wiring change is covered by unit
+tests for the underlying logic, but the browser flow itself was not
+re-driven in this change and is not claimed as verified here.

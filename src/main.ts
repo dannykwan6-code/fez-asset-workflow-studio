@@ -6,7 +6,7 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { CATEGORIES, Category, LibraryEntry, HistoryEntry, ModelStats, blankEntry } from './types';
 import { validateModel } from './validation';
 import { inspectScene, invalidStats, boneTree, BoneNode } from './inspect';
-import { filterLibrary, appendVersion, suggestPairing, setPairing, suggestName, exportManifest, parseManifest, mergeLibrary } from './library';
+import { filterLibrary, appendVersion, suggestPairing, setPairing, suggestName, exportManifest, parseManifest, mergeLibrary, upsertImportedEntry } from './library';
 import { sha256Hex } from './sha';
 import { saveLibrary, loadLibrary, saveHistory, loadHistory, putBlob, getBlob, deleteBlob } from './storage';
 import { SAMPLES } from './samples';
@@ -163,12 +163,19 @@ async function importFile(file:File,opts:{category?:Category;sample?:boolean}={}
   } else throw new Error(`unsupported file type .${ext} (GLB/glTF/PNG/JPG/WebP/JSON manifest only)`);
   const appended=appendVersion(entry,{filename:file.name,originalSha256:originalSha,sizeBytes:file.size,format:ext.toUpperCase()});
   entry=appended.entry;
-  await putBlob(entry.versions[entry.versions.length-1].blobKey,file);
-  entries=[...entries,entry]; selectedId=entry.id; persist();
+  // Re-import identity is the original SHA-256 (MUSE-10A): an exact repeat
+  // reuses the existing entry/version instead of creating a duplicate.
+  const upserted=upsertImportedEntry(entries,entry);
+  entries=upserted.entries; entry=upserted.entry; selectedId=entry.id;
+  if(upserted.action!=='duplicate')
+    await putBlob(entry.versions[entry.versions.length-1].blobKey,file);
+  persist();
   if(root) showRoot(root,clips);
-  logHistory('import',`${file.name} sha256=${originalSha.slice(0,12)}… validation=${entry.validation?.overall??'n/a'}`);
+  logHistory('import',`${file.name} sha256=${originalSha.slice(0,12)}… ${upserted.action} validation=${entry.validation?.overall??'n/a'}`);
   renderAll();
-  status(`Loaded ${file.name} — validation ${entry.validation?.overall??'n/a'} (original SHA-256 ${originalSha.slice(0,16)}…)`);
+  status(upserted.action==='duplicate'
+    ?`Already in library: ${file.name} (original SHA-256 ${originalSha.slice(0,16)}…) — no duplicate version created.`
+    :`Loaded ${file.name} — validation ${entry.validation?.overall??'n/a'} (original SHA-256 ${originalSha.slice(0,16)}…)`);
   return entry;
 }
 async function loadEntry(entry:LibraryEntry){
