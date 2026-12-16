@@ -1,0 +1,1260 @@
+{
+  "format": "fez-asset-browser-catalog",
+  "version": 1,
+  "exportedAt": "2026-12-16T04:09:22.009Z",
+  "note": "Exported by MUSE-10 Asset Workflow Studio. Core fields import directly into MUSE-06 Asset Browser. originalSha256 = original imported file; derivativeSha256 = processed file; never conflated. Pairing VERIFIED only if a human verified it. The muse10 block is a MUSE-10 extension ignored by MUSE-06.",
+  "muse10": {
+    "tool": "MUSE-10 Asset Workflow Studio",
+    "version": "0.1.0"
+  },
+  "entries": [
+    {
+      "id": "asset-mxpm28rn-c67ca0e6",
+      "name": "External GLB — Fox (Khronos glTF Sample Assets, CC0 model / CC-BY rig+animation)",
+      "type": "character",
+      "source": "MUSE-10 Asset Workflow Studio export",
+      "identityStatus": "UNKNOWN",
+      "favorite": true,
+      "tags": [
+        "external",
+        "licensed-sample",
+        "roundtrip",
+        "muse10-category:character",
+        "origin:external"
+      ],
+      "originalFilename": "char-External-GLB-Fox-Khronos-glTF-Sample-Assets-CC0-model-CC-BY-riganimation-prepared.glb",
+      "originalSha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+      "derivativeSha256": "63fc3baa7b131a7b8f0142013445e44f5fa5dde1b61ee9e89b099e874c7a0c7b",
+      "derivedFrom": "char-External-GLB-Fox-Khronos-glTF-Sample-Assets-CC0-model-CC-BY-riganimation-prepared.glb",
+      "conversionTool": "MUSE-10 (GLTFExporter / canvas)",
+      "conversionVersion": "0.1.0",
+      "pairedTexture": "External PNG texture — Avocado baseColor (Khronos, CC0)",
+      "pairedTextureId": "asset-mxpm2ej4-00f34237",
+      "pairingStatus": "VERIFIED",
+      "versions": [
+        {
+          "version": 1,
+          "filename": "char-External-GLB-Fox-Khronos-glTF-Sample-Assets-CC0-model-CC-BY-riganimation-prepared.glb",
+          "derivativeSha256": "63fc3baa7b131a7b8f0142013445e44f5fa5dde1b61ee9e89b099e874c7a0c7b",
+          "sizeBytes": 244244,
+          "format": "GLB",
+          "importedAt": "2026-12-16T04:09:13.229Z",
+          "blobKey": "asset-mxpm28rn-c67ca0e6@v2",
+          "partCount": 1,
+          "vertexCount": 1728,
+          "triangleCount": 576,
+          "width": 1024,
+          "height": 1024,
+          "dxtFormat": null
+        }
+      ],
+      "currentVersion": 1,
+      "sizeBytes": 244244,
+      "format": "GLB",
+      "width": 1024,
+      "height": 1024,
+      "partCount": 1,
+      "vertexCount": 1728,
+      "triangleCount": 576,
+      "sample": false,
+      "sampleKind": null,
+      "note": "Fox: model © 2014 PixelMannen, CC0 1.0; rigging & animation © 2014 tomkranis, CC BY 4.0; glTF conversion © 2017 AsoboStudio & scurest, CC BY 4.0. Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox\nAttribution: Fox: model © 2014 PixelMannen, CC0 1.0; rigging & animation © 2014 tomkranis, CC BY 4.0; glTF conversion © 2017 AsoboStudio & scurest, CC BY 4.0. Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox\n[MUSE-10] dims 25.19x79.03x154.72; 576 tris; 1 meshes; materials: fox_material; textures: map 1024x1024; bones: 24; animations: Survey/Walk/Run; validation WARNING (P8/W2/F0)",
+      "createdAt": "2026-12-16T04:08:57.827Z",
+      "updatedAt": "2026-12-16T04:09:13.229Z",
+      "muse10": {
+        "category": "character",
+        "origin": "external",
+        "attribution": "Fox: model © 2014 PixelMannen, CC0 1.0; rigging & animation © 2014 tomkranis, CC BY 4.0; glTF conversion © 2017 AsoboStudio & scurest, CC BY 4.0. Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+        "stats": {
+          "fileName": "Fox.glb",
+          "format": "GLB",
+          "fileSizeBytes": 162852,
+          "valid": true,
+          "parseError": null,
+          "dimensions": {
+            "x": 25.185436248792875,
+            "y": 79.02894183208898,
+            "z": 154.71986556468758
+          },
+          "center": {
+            "x": -6.378096006898204e-7,
+            "y": 39.39272673170335,
+            "z": -10.735073004654097
+          },
+          "meshCount": 1,
+          "vertexCount": 1728,
+          "triangleCount": 576,
+          "meshes": [
+            {
+              "name": "fox",
+              "vertices": 1728,
+              "triangles": 576,
+              "hasNormals": false,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": true
+            }
+          ],
+          "materials": [
+            {
+              "name": "fox_material",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            }
+          ],
+          "textures": [
+            {
+              "name": "map",
+              "width": 1024,
+              "height": 1024,
+              "embedded": true,
+              "missing": false
+            }
+          ],
+          "boneCount": 24,
+          "boneNames": [
+            "_rootJoint",
+            "b_Root_00",
+            "b_Hip_01",
+            "b_Spine01_02",
+            "b_Spine02_03",
+            "b_Neck_04",
+            "b_Head_05",
+            "b_RightUpperArm_06",
+            "b_RightForeArm_07",
+            "b_RightHand_08",
+            "b_LeftUpperArm_09",
+            "b_LeftForeArm_010",
+            "b_LeftHand_011",
+            "b_Tail01_012",
+            "b_Tail02_013",
+            "b_Tail03_014",
+            "b_LeftLeg01_015",
+            "b_LeftLeg02_016",
+            "b_LeftFoot01_017",
+            "b_LeftFoot02_018",
+            "b_RightLeg01_019",
+            "b_RightLeg02_020",
+            "b_RightFoot01_021",
+            "b_RightFoot02_022"
+          ],
+          "animations": [
+            {
+              "name": "Survey",
+              "duration": 3.4166667461395264,
+              "tracks": 21
+            },
+            {
+              "name": "Walk",
+              "duration": 0.7083333134651184,
+              "tracks": 21
+            },
+            {
+              "name": "Run",
+              "duration": 1.1583333015441895,
+              "tracks": 21
+            }
+          ],
+          "missingExternalRefs": [],
+          "upAxisSuspect": false
+        },
+        "validation": {
+          "checks": [
+            {
+              "id": "file-validity",
+              "label": "File validity",
+              "status": "PASS",
+              "detail": "GLB parsed OK (162,852 bytes)"
+            },
+            {
+              "id": "missing-textures",
+              "label": "Missing textures / external refs",
+              "status": "PASS",
+              "detail": "1 texture(s), none missing"
+            },
+            {
+              "id": "materials",
+              "label": "Material compatibility",
+              "status": "PASS",
+              "detail": "1 material(s): MeshStandardMaterial"
+            },
+            {
+              "id": "mesh-integrity",
+              "label": "Mesh integrity",
+              "status": "WARNING",
+              "detail": "1 mesh(es) missing normals"
+            },
+            {
+              "id": "scale",
+              "label": "Scale & orientation",
+              "status": "WARNING",
+              "detail": "Largest dimension 154.72 > 100 (warn)"
+            },
+            {
+              "id": "polygons",
+              "label": "Polygon count",
+              "status": "PASS",
+              "detail": "576 triangles, 1,728 vertices"
+            },
+            {
+              "id": "texture-dims",
+              "label": "Texture dimensions",
+              "status": "PASS",
+              "detail": "map 1024×1024"
+            },
+            {
+              "id": "skeleton",
+              "label": "Skeleton availability",
+              "status": "PASS",
+              "detail": "24 bone(s)"
+            },
+            {
+              "id": "animation",
+              "label": "Animation availability",
+              "status": "PASS",
+              "detail": "Survey (3.42s), Walk (0.71s), Run (1.16s)"
+            },
+            {
+              "id": "file-size",
+              "label": "File size / performance",
+              "status": "PASS",
+              "detail": "159.0 KB"
+            }
+          ],
+          "pass": 8,
+          "warning": 2,
+          "fail": 0,
+          "overall": "WARNING"
+        },
+        "versions": [
+          {
+            "version": 1,
+            "filename": "Fox.glb",
+            "originalSha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+            "derivativeSha256": null,
+            "sizeBytes": 162852,
+            "format": "GLB",
+            "importedAt": "2026-12-16T04:08:58.008Z",
+            "blobKey": "asset-mxpm28rn-c67ca0e6",
+            "note": ""
+          },
+          {
+            "version": 2,
+            "filename": "char-External-GLB-Fox-Khronos-glTF-Sample-Assets-CC0-model-CC-BY-riganimation-prepared.glb",
+            "originalSha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7",
+            "derivativeSha256": "63fc3baa7b131a7b8f0142013445e44f5fa5dde1b61ee9e89b099e874c7a0c7b",
+            "sizeBytes": 244244,
+            "format": "GLB",
+            "importedAt": "2026-12-16T04:09:13.229Z",
+            "blobKey": "asset-mxpm28rn-c67ca0e6@v2",
+            "note": "GLB export via MUSE-10 (embedded textures); original preserved"
+          }
+        ],
+        "pairedTextureId": "asset-mxpm2ej4-00f34237"
+      }
+    },
+    {
+      "id": "asset-mxpm2ej4-00f34237",
+      "name": "External PNG texture — Avocado baseColor (Khronos, CC0)",
+      "type": "texture",
+      "source": "MUSE-10 Asset Workflow Studio export",
+      "identityStatus": "UNKNOWN",
+      "favorite": false,
+      "tags": [
+        "external",
+        "licensed-sample",
+        "muse10-category:texture",
+        "origin:external"
+      ],
+      "originalFilename": "tex-External-PNG-texture-Avocado-baseColor-Khronos-CC0-512x512.webp",
+      "originalSha256": "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f",
+      "derivativeSha256": "e57ad3553bb6d7b885e564f6c2b9dd259fd50ede4ba304c9f67dd3be021f5b7d",
+      "derivedFrom": "tex-External-PNG-texture-Avocado-baseColor-Khronos-CC0-512x512.webp",
+      "conversionTool": "MUSE-10 (GLTFExporter / canvas)",
+      "conversionVersion": "0.1.0",
+      "pairedTexture": null,
+      "pairedTextureId": null,
+      "pairingStatus": "UNKNOWN",
+      "versions": [
+        {
+          "version": 1,
+          "filename": "tex-External-PNG-texture-Avocado-baseColor-Khronos-CC0-512x512.webp",
+          "derivativeSha256": "e57ad3553bb6d7b885e564f6c2b9dd259fd50ede4ba304c9f67dd3be021f5b7d",
+          "sizeBytes": 16424,
+          "format": "WEBP",
+          "importedAt": "2026-12-16T04:09:11.522Z",
+          "blobKey": "asset-mxpm2ej4-00f34237@v2",
+          "partCount": 0,
+          "vertexCount": 0,
+          "triangleCount": 0,
+          "width": 2048,
+          "height": 2048,
+          "dxtFormat": null
+        }
+      ],
+      "currentVersion": 1,
+      "sizeBytes": 16424,
+      "format": "WEBP",
+      "width": 2048,
+      "height": 2048,
+      "partCount": 0,
+      "vertexCount": 0,
+      "triangleCount": 0,
+      "sample": false,
+      "sampleKind": null,
+      "note": "Avocado_baseColor.png © 2017 Microsoft, CC0 1.0. Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado\nAttribution: Avocado_baseColor.png © 2017 Microsoft, CC0 1.0. Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado\n[MUSE-10] dims 2048.00x2048.00x0.00; 0 tris; 0 meshes; materials: none; textures: Avocado_baseColor.png 2048x2048; bones: 0; animations: none; validation FAIL (P4/W0/F1)",
+      "createdAt": "2026-12-16T04:09:05.296Z",
+      "updatedAt": "2026-12-16T04:09:11.522Z",
+      "muse10": {
+        "category": "texture",
+        "origin": "external",
+        "attribution": "Avocado_baseColor.png © 2017 Microsoft, CC0 1.0. Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado",
+        "stats": {
+          "fileName": "Avocado_baseColor.png",
+          "format": "PNG",
+          "fileSizeBytes": 3158729,
+          "valid": true,
+          "parseError": null,
+          "dimensions": {
+            "x": 2048,
+            "y": 2048,
+            "z": 0
+          },
+          "center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "meshCount": 0,
+          "vertexCount": 0,
+          "triangleCount": 0,
+          "meshes": [],
+          "materials": [],
+          "textures": [
+            {
+              "name": "Avocado_baseColor.png",
+              "width": 2048,
+              "height": 2048,
+              "embedded": false
+            }
+          ],
+          "boneCount": 0,
+          "boneNames": [],
+          "animations": [],
+          "missingExternalRefs": []
+        },
+        "validation": {
+          "checks": [
+            {
+              "id": "file-validity",
+              "label": "File validity",
+              "status": "PASS",
+              "detail": "PNG parsed OK (3,158,729 bytes)"
+            },
+            {
+              "id": "missing-textures",
+              "label": "Missing textures / external refs",
+              "status": "PASS",
+              "detail": "1 texture(s), none missing"
+            },
+            {
+              "id": "scale",
+              "label": "Scale & orientation",
+              "status": "FAIL",
+              "detail": "Largest dimension 2048.00 > 1000 (fail) — likely unit error (cm vs m?)"
+            },
+            {
+              "id": "texture-dims",
+              "label": "Texture dimensions",
+              "status": "PASS",
+              "detail": "Avocado_baseColor.png 2048×2048"
+            },
+            {
+              "id": "file-size",
+              "label": "File size / performance",
+              "status": "PASS",
+              "detail": "3084.7 KB"
+            }
+          ],
+          "pass": 4,
+          "warning": 0,
+          "fail": 1,
+          "overall": "FAIL"
+        },
+        "versions": [
+          {
+            "version": 1,
+            "filename": "Avocado_baseColor.png",
+            "originalSha256": "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f",
+            "derivativeSha256": null,
+            "sizeBytes": 3158729,
+            "format": "PNG",
+            "importedAt": "2026-12-16T04:09:05.509Z",
+            "blobKey": "asset-mxpm2ej4-00f34237",
+            "note": ""
+          },
+          {
+            "version": 2,
+            "filename": "tex-External-PNG-texture-Avocado-baseColor-Khronos-CC0-512x512.webp",
+            "originalSha256": "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f",
+            "derivativeSha256": "e57ad3553bb6d7b885e564f6c2b9dd259fd50ede4ba304c9f67dd3be021f5b7d",
+            "sizeBytes": 16424,
+            "format": "WEBP",
+            "importedAt": "2026-12-16T04:09:11.522Z",
+            "blobKey": "asset-mxpm2ej4-00f34237@v2",
+            "note": "resized 2048×2048 → 512×512 image/webp"
+          }
+        ],
+        "pairedTextureId": null
+      }
+    },
+    {
+      "id": "asset-mxpm2l3w-2cb0919c",
+      "name": "Sample rigged character (procedural, SAMPLE_NOT_FEZ)",
+      "type": "character",
+      "source": "MUSE-10 Asset Workflow Studio export",
+      "identityStatus": "UNKNOWN",
+      "favorite": false,
+      "tags": [
+        "sample",
+        "SAMPLE_NOT_FEZ",
+        "muse10-category:character",
+        "origin:procedural"
+      ],
+      "originalFilename": "sample-character.glb",
+      "originalSha256": "c444c15ecb9176c0b4fdc2069ea5e720be4920648413fc7edbe9f55a08546a17",
+      "derivativeSha256": null,
+      "derivedFrom": null,
+      "conversionTool": null,
+      "conversionVersion": null,
+      "pairedTexture": null,
+      "pairedTextureId": null,
+      "pairingStatus": "UNKNOWN",
+      "versions": [],
+      "currentVersion": 0,
+      "sizeBytes": 17972,
+      "format": "GLB",
+      "width": 256,
+      "height": 256,
+      "partCount": 2,
+      "vertexCount": 165,
+      "triangleCount": 180,
+      "sample": true,
+      "sampleKind": null,
+      "note": "Procedural sample generated by MUSE-10. Not a FEZ asset.\n[MUSE-10] dims 0.76x1.96x0.76; 180 tris; 2 meshes; materials: body-mat/head-mesh-mat; textures: sample-character-tex 256x256; bones: 5; animations: wave/idle; validation PASS (P10/W0/F0)",
+      "createdAt": "2026-12-16T04:09:13.820Z",
+      "updatedAt": "2026-12-16T04:09:13.829Z",
+      "muse10": {
+        "category": "character",
+        "origin": "procedural",
+        "attribution": null,
+        "stats": {
+          "fileName": "sample-character.glb",
+          "format": "GLB",
+          "fileSizeBytes": 17972,
+          "valid": true,
+          "parseError": null,
+          "dimensions": {
+            "x": 0.7599999904632568,
+            "y": 1.9599999964237216,
+            "z": 0.7599999904632568
+          },
+          "center": {
+            "x": 0,
+            "y": 1.1799999952316285,
+            "z": 0
+          },
+          "meshCount": 2,
+          "vertexCount": 165,
+          "triangleCount": 180,
+          "meshes": [
+            {
+              "name": "body",
+              "vertices": 141,
+              "triangles": 168,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": true
+            },
+            {
+              "name": "head-mesh",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            }
+          ],
+          "materials": [
+            {
+              "name": "body-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "head-mesh-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": false,
+              "transparent": false,
+              "side": "front"
+            }
+          ],
+          "textures": [
+            {
+              "name": "sample-character-tex",
+              "width": 256,
+              "height": 256,
+              "embedded": true,
+              "missing": false
+            }
+          ],
+          "boneCount": 5,
+          "boneNames": [
+            "hips",
+            "spine",
+            "head",
+            "armL",
+            "armR"
+          ],
+          "animations": [
+            {
+              "name": "wave",
+              "duration": 1.600000023841858,
+              "tracks": 2
+            },
+            {
+              "name": "idle",
+              "duration": 2,
+              "tracks": 1
+            }
+          ],
+          "missingExternalRefs": [],
+          "upAxisSuspect": false
+        },
+        "validation": {
+          "checks": [
+            {
+              "id": "file-validity",
+              "label": "File validity",
+              "status": "PASS",
+              "detail": "GLB parsed OK (17,972 bytes)"
+            },
+            {
+              "id": "missing-textures",
+              "label": "Missing textures / external refs",
+              "status": "PASS",
+              "detail": "1 texture(s), none missing"
+            },
+            {
+              "id": "materials",
+              "label": "Material compatibility",
+              "status": "PASS",
+              "detail": "2 material(s): MeshStandardMaterial"
+            },
+            {
+              "id": "mesh-integrity",
+              "label": "Mesh integrity",
+              "status": "PASS",
+              "detail": "2 mesh(es), normals + UVs present, no degenerate triangles"
+            },
+            {
+              "id": "scale",
+              "label": "Scale & orientation",
+              "status": "PASS",
+              "detail": "Dimensions 0.76 × 1.96 × 0.76"
+            },
+            {
+              "id": "polygons",
+              "label": "Polygon count",
+              "status": "PASS",
+              "detail": "180 triangles, 165 vertices"
+            },
+            {
+              "id": "texture-dims",
+              "label": "Texture dimensions",
+              "status": "PASS",
+              "detail": "sample-character-tex 256×256"
+            },
+            {
+              "id": "skeleton",
+              "label": "Skeleton availability",
+              "status": "PASS",
+              "detail": "5 bone(s)"
+            },
+            {
+              "id": "animation",
+              "label": "Animation availability",
+              "status": "PASS",
+              "detail": "wave (1.60s), idle (2.00s)"
+            },
+            {
+              "id": "file-size",
+              "label": "File size / performance",
+              "status": "PASS",
+              "detail": "17.6 KB"
+            }
+          ],
+          "pass": 10,
+          "warning": 0,
+          "fail": 0,
+          "overall": "PASS"
+        },
+        "versions": [
+          {
+            "version": 1,
+            "filename": "sample-character.glb",
+            "originalSha256": "c444c15ecb9176c0b4fdc2069ea5e720be4920648413fc7edbe9f55a08546a17",
+            "derivativeSha256": null,
+            "sizeBytes": 17972,
+            "format": "GLB",
+            "importedAt": "2026-12-16T04:09:13.829Z",
+            "blobKey": "asset-mxpm2l3w-2cb0919c",
+            "note": ""
+          }
+        ],
+        "pairedTextureId": null
+      }
+    },
+    {
+      "id": "asset-mxpm2nce-7f7e6d08",
+      "name": "⚠ DELIBERATELY FLAWED sample — huge scale, NPOT texture, missing UVs (for validation demo)",
+      "type": "unknown",
+      "source": "MUSE-10 Asset Workflow Studio export",
+      "identityStatus": "UNKNOWN",
+      "favorite": false,
+      "tags": [
+        "sample",
+        "SAMPLE_NOT_FEZ",
+        "flawed-demo",
+        "muse10-category:unknown",
+        "origin:procedural"
+      ],
+      "originalFilename": "sample-flawed.glb",
+      "originalSha256": "26763b0c4ff5249d0254e3d7403a744f6f51bc226c3074d487b3b81d9cb3e56a",
+      "derivativeSha256": null,
+      "derivedFrom": null,
+      "conversionTool": null,
+      "conversionVersion": null,
+      "pairedTexture": null,
+      "pairedTextureId": null,
+      "pairingStatus": "UNKNOWN",
+      "versions": [],
+      "currentVersion": 0,
+      "sizeBytes": 4276,
+      "format": "GLB",
+      "width": 300,
+      "height": 180,
+      "partCount": 1,
+      "vertexCount": 24,
+      "triangleCount": 12,
+      "sample": true,
+      "sampleKind": null,
+      "note": "Deliberately flawed procedural sample: scale ×600, 300×180 non-power-of-two texture, missing UVs, no skeleton/animation. Use it to see WARNING/FAIL.\n[MUSE-10] dims 1200.00x1200.00x1200.00; 12 tris; 1 meshes; materials: flawed-mat; textures: flawed-npot-tex 300x180; bones: 0; animations: none; validation FAIL (P5/W4/F1)",
+      "createdAt": "2026-12-16T04:09:16.718Z",
+      "updatedAt": "2026-12-16T04:09:16.796Z",
+      "muse10": {
+        "category": "unknown",
+        "origin": "procedural",
+        "attribution": null,
+        "stats": {
+          "fileName": "sample-flawed.glb",
+          "format": "GLB",
+          "fileSizeBytes": 4276,
+          "valid": true,
+          "parseError": null,
+          "dimensions": {
+            "x": 1200,
+            "y": 1200,
+            "z": 1200
+          },
+          "center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "meshCount": 1,
+          "vertexCount": 24,
+          "triangleCount": 12,
+          "meshes": [
+            {
+              "name": "flawed-cube",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": false,
+              "degenerateTriangles": 0,
+              "skinned": false
+            }
+          ],
+          "materials": [
+            {
+              "name": "flawed-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            }
+          ],
+          "textures": [
+            {
+              "name": "flawed-npot-tex",
+              "width": 300,
+              "height": 180,
+              "embedded": true,
+              "missing": false
+            }
+          ],
+          "boneCount": 0,
+          "boneNames": [],
+          "animations": [],
+          "missingExternalRefs": [],
+          "upAxisSuspect": false
+        },
+        "validation": {
+          "checks": [
+            {
+              "id": "file-validity",
+              "label": "File validity",
+              "status": "PASS",
+              "detail": "GLB parsed OK (4,276 bytes)"
+            },
+            {
+              "id": "missing-textures",
+              "label": "Missing textures / external refs",
+              "status": "PASS",
+              "detail": "1 texture(s), none missing"
+            },
+            {
+              "id": "materials",
+              "label": "Material compatibility",
+              "status": "PASS",
+              "detail": "1 material(s): MeshStandardMaterial"
+            },
+            {
+              "id": "mesh-integrity",
+              "label": "Mesh integrity",
+              "status": "WARNING",
+              "detail": "1 mesh(es) missing UVs"
+            },
+            {
+              "id": "scale",
+              "label": "Scale & orientation",
+              "status": "FAIL",
+              "detail": "Largest dimension 1200.00 > 1000 (fail) — likely unit error (cm vs m?)"
+            },
+            {
+              "id": "polygons",
+              "label": "Polygon count",
+              "status": "PASS",
+              "detail": "12 triangles, 24 vertices"
+            },
+            {
+              "id": "texture-dims",
+              "label": "Texture dimensions",
+              "status": "WARNING",
+              "detail": "flawed-npot-tex 300×180 non-power-of-two"
+            },
+            {
+              "id": "skeleton",
+              "label": "Skeleton availability",
+              "status": "WARNING",
+              "detail": "No skeleton / bones found"
+            },
+            {
+              "id": "animation",
+              "label": "Animation availability",
+              "status": "WARNING",
+              "detail": "No animation clips found"
+            },
+            {
+              "id": "file-size",
+              "label": "File size / performance",
+              "status": "PASS",
+              "detail": "4.2 KB"
+            }
+          ],
+          "pass": 5,
+          "warning": 4,
+          "fail": 1,
+          "overall": "FAIL"
+        },
+        "versions": [
+          {
+            "version": 1,
+            "filename": "sample-flawed.glb",
+            "originalSha256": "26763b0c4ff5249d0254e3d7403a744f6f51bc226c3074d487b3b81d9cb3e56a",
+            "derivativeSha256": null,
+            "sizeBytes": 4276,
+            "format": "GLB",
+            "importedAt": "2026-12-16T04:09:16.796Z",
+            "blobKey": "asset-mxpm2nce-7f7e6d08",
+            "note": ""
+          }
+        ],
+        "pairedTextureId": null
+      }
+    },
+    {
+      "id": "asset-mxpm2po1-3bc276f7",
+      "name": "sample-weapon",
+      "type": "unknown",
+      "source": "MUSE-10 Asset Workflow Studio export",
+      "identityStatus": "UNKNOWN",
+      "favorite": false,
+      "tags": [
+        "muse10-category:unknown",
+        "origin:user"
+      ],
+      "originalFilename": "sample-weapon.glb",
+      "originalSha256": "99033f32442a72af7fc4bd1bc082b8a83cae90c74f7b16b4cc32e1b0ba2ff462",
+      "derivativeSha256": null,
+      "derivedFrom": null,
+      "conversionTool": null,
+      "conversionVersion": null,
+      "pairedTexture": null,
+      "pairedTextureId": null,
+      "pairingStatus": "UNKNOWN",
+      "versions": [],
+      "currentVersion": 0,
+      "sizeBytes": 10048,
+      "format": "GLB",
+      "width": null,
+      "height": null,
+      "partCount": 5,
+      "vertexCount": 115,
+      "triangleCount": 56,
+      "sample": false,
+      "sampleKind": null,
+      "note": "[MUSE-10] dims 0.34x1.72x0.10; 56 tris; 5 meshes; materials: blade-mat/blade-mat/guard-mat/grip-mat/pommel-mat; textures: none; bones: 0; animations: none; validation WARNING (P8/W2/F0)",
+      "createdAt": "2026-12-16T04:09:19.729Z",
+      "updatedAt": "2026-12-16T04:09:19.733Z",
+      "muse10": {
+        "category": "unknown",
+        "origin": "user",
+        "attribution": null,
+        "stats": {
+          "fileName": "sample-weapon.glb",
+          "format": "GLB",
+          "fileSizeBytes": 10048,
+          "valid": true,
+          "parseError": null,
+          "dimensions": {
+            "x": 0.3400000035762787,
+            "y": 1.719999998509884,
+            "z": 0.10000000149011612
+          },
+          "center": {
+            "x": 0,
+            "y": 0.7800000001490116,
+            "z": 0
+          },
+          "meshCount": 5,
+          "vertexCount": 115,
+          "triangleCount": 56,
+          "meshes": [
+            {
+              "name": "blade",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "tip",
+              "vertices": 19,
+              "triangles": 8,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "guard",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "grip",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "pommel",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            }
+          ],
+          "materials": [
+            {
+              "name": "blade-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": false,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "blade-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": false,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "guard-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": false,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "grip-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": false,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "pommel-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": false,
+              "transparent": false,
+              "side": "front"
+            }
+          ],
+          "textures": [],
+          "boneCount": 0,
+          "boneNames": [],
+          "animations": [],
+          "missingExternalRefs": [],
+          "upAxisSuspect": false
+        },
+        "validation": {
+          "checks": [
+            {
+              "id": "file-validity",
+              "label": "File validity",
+              "status": "PASS",
+              "detail": "GLB parsed OK (10,048 bytes)"
+            },
+            {
+              "id": "missing-textures",
+              "label": "Missing textures / external refs",
+              "status": "PASS",
+              "detail": "No textures referenced"
+            },
+            {
+              "id": "materials",
+              "label": "Material compatibility",
+              "status": "PASS",
+              "detail": "5 material(s): MeshStandardMaterial"
+            },
+            {
+              "id": "mesh-integrity",
+              "label": "Mesh integrity",
+              "status": "PASS",
+              "detail": "5 mesh(es), normals + UVs present, no degenerate triangles"
+            },
+            {
+              "id": "scale",
+              "label": "Scale & orientation",
+              "status": "PASS",
+              "detail": "Dimensions 0.34 × 1.72 × 0.10"
+            },
+            {
+              "id": "polygons",
+              "label": "Polygon count",
+              "status": "PASS",
+              "detail": "56 triangles, 115 vertices"
+            },
+            {
+              "id": "texture-dims",
+              "label": "Texture dimensions",
+              "status": "PASS",
+              "detail": "No textures to check"
+            },
+            {
+              "id": "skeleton",
+              "label": "Skeleton availability",
+              "status": "WARNING",
+              "detail": "No skeleton / bones found"
+            },
+            {
+              "id": "animation",
+              "label": "Animation availability",
+              "status": "WARNING",
+              "detail": "No animation clips found"
+            },
+            {
+              "id": "file-size",
+              "label": "File size / performance",
+              "status": "PASS",
+              "detail": "9.8 KB"
+            }
+          ],
+          "pass": 8,
+          "warning": 2,
+          "fail": 0,
+          "overall": "WARNING"
+        },
+        "versions": [
+          {
+            "version": 1,
+            "filename": "sample-weapon.glb",
+            "originalSha256": "99033f32442a72af7fc4bd1bc082b8a83cae90c74f7b16b4cc32e1b0ba2ff462",
+            "derivativeSha256": null,
+            "sizeBytes": 10048,
+            "format": "GLB",
+            "importedAt": "2026-12-16T04:09:19.733Z",
+            "blobKey": "asset-mxpm2po1-3bc276f7",
+            "note": ""
+          }
+        ],
+        "pairedTextureId": null
+      }
+    },
+    {
+      "id": "asset-mxpm2pok-cf75c291",
+      "name": "sample-environment",
+      "type": "unknown",
+      "source": "MUSE-10 Asset Workflow Studio export",
+      "identityStatus": "UNKNOWN",
+      "favorite": false,
+      "tags": [
+        "muse10-category:unknown",
+        "origin:user"
+      ],
+      "originalFilename": "sample-environment.glb",
+      "originalSha256": "3dff49332f22c939a4fe6637a9e1890809991b8d19dbb82fda2dd3a4e5c90ba4",
+      "derivativeSha256": null,
+      "derivedFrom": null,
+      "conversionTool": null,
+      "conversionVersion": null,
+      "pairedTexture": null,
+      "pairedTextureId": null,
+      "pairingStatus": "UNKNOWN",
+      "versions": [],
+      "currentVersion": 0,
+      "sizeBytes": 10980,
+      "format": "GLB",
+      "width": 256,
+      "height": 256,
+      "partCount": 4,
+      "vertexCount": 96,
+      "triangleCount": 48,
+      "sample": false,
+      "sampleKind": null,
+      "note": "[MUSE-10] dims 3.40x3.10x1.40; 48 tris; 4 meshes; materials: pillar-L-mat/pillar-R-mat/lintel-mat/base-mat; textures: sample-stone-tex 256x256; bones: 0; animations: none; validation WARNING (P8/W2/F0)",
+      "createdAt": "2026-12-16T04:09:19.748Z",
+      "updatedAt": "2026-12-16T04:09:19.806Z",
+      "muse10": {
+        "category": "unknown",
+        "origin": "user",
+        "attribution": null,
+        "stats": {
+          "fileName": "sample-environment.glb",
+          "format": "GLB",
+          "fileSizeBytes": 10980,
+          "valid": true,
+          "parseError": null,
+          "dimensions": {
+            "x": 3.4000000953674316,
+            "y": 3.100000003576279,
+            "z": 1.399999976158142
+          },
+          "center": {
+            "x": 0,
+            "y": 1.5499999982118606,
+            "z": 0
+          },
+          "meshCount": 4,
+          "vertexCount": 96,
+          "triangleCount": 48,
+          "meshes": [
+            {
+              "name": "pillar-L",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "pillar-R",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "lintel",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            },
+            {
+              "name": "base",
+              "vertices": 24,
+              "triangles": 12,
+              "hasNormals": true,
+              "hasUVs": true,
+              "degenerateTriangles": 0,
+              "skinned": false
+            }
+          ],
+          "materials": [
+            {
+              "name": "pillar-L-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "pillar-R-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "lintel-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            },
+            {
+              "name": "base-mat",
+              "type": "MeshStandardMaterial",
+              "hasMap": true,
+              "transparent": false,
+              "side": "front"
+            }
+          ],
+          "textures": [
+            {
+              "name": "sample-stone-tex",
+              "width": 256,
+              "height": 256,
+              "embedded": true,
+              "missing": false
+            }
+          ],
+          "boneCount": 0,
+          "boneNames": [],
+          "animations": [],
+          "missingExternalRefs": [],
+          "upAxisSuspect": false
+        },
+        "validation": {
+          "checks": [
+            {
+              "id": "file-validity",
+              "label": "File validity",
+              "status": "PASS",
+              "detail": "GLB parsed OK (10,980 bytes)"
+            },
+            {
+              "id": "missing-textures",
+              "label": "Missing textures / external refs",
+              "status": "PASS",
+              "detail": "1 texture(s), none missing"
+            },
+            {
+              "id": "materials",
+              "label": "Material compatibility",
+              "status": "PASS",
+              "detail": "4 material(s): MeshStandardMaterial"
+            },
+            {
+              "id": "mesh-integrity",
+              "label": "Mesh integrity",
+              "status": "PASS",
+              "detail": "4 mesh(es), normals + UVs present, no degenerate triangles"
+            },
+            {
+              "id": "scale",
+              "label": "Scale & orientation",
+              "status": "PASS",
+              "detail": "Dimensions 3.40 × 3.10 × 1.40"
+            },
+            {
+              "id": "polygons",
+              "label": "Polygon count",
+              "status": "PASS",
+              "detail": "48 triangles, 96 vertices"
+            },
+            {
+              "id": "texture-dims",
+              "label": "Texture dimensions",
+              "status": "PASS",
+              "detail": "sample-stone-tex 256×256"
+            },
+            {
+              "id": "skeleton",
+              "label": "Skeleton availability",
+              "status": "WARNING",
+              "detail": "No skeleton / bones found"
+            },
+            {
+              "id": "animation",
+              "label": "Animation availability",
+              "status": "WARNING",
+              "detail": "No animation clips found"
+            },
+            {
+              "id": "file-size",
+              "label": "File size / performance",
+              "status": "PASS",
+              "detail": "10.7 KB"
+            }
+          ],
+          "pass": 8,
+          "warning": 2,
+          "fail": 0,
+          "overall": "WARNING"
+        },
+        "versions": [
+          {
+            "version": 1,
+            "filename": "sample-environment.glb",
+            "originalSha256": "3dff49332f22c939a4fe6637a9e1890809991b8d19dbb82fda2dd3a4e5c90ba4",
+            "derivativeSha256": null,
+            "sizeBytes": 10980,
+            "format": "GLB",
+            "importedAt": "2026-12-16T04:09:19.806Z",
+            "blobKey": "asset-mxpm2pok-cf75c291",
+            "note": ""
+          }
+        ],
+        "pairedTextureId": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>"/>
+<title>MUSE-10 — 3D Asset Workflow &amp; Production Tools</title></head>
+<body>
+<header id="topbar">
+  <div><h1>MUSE-10 · 3D Asset Workflow Studio</h1>
+  <p>Inspect → validate → prepare → organize → export to MUSE-06 · standalone, reusable, samples are procedural (SAMPLE_NOT_FEZ)</p></div>
+  <div class="top-actions">
+    <button id="btn-open" class="primary">⬆ Open model(s) GLB/glTF/texture</button>
+    <button id="btn-export-manifest">Export package (MUSE-06 manifest)</button>
+    <button id="btn-import-manifest">Import manifest</button>
+  </div>
+  <input id="file-picker" type="file" multiple hidden accept=".glb,.gltf,.png,.jpg,.jpeg,.webp,.json"/>
+  <input id="manifest-picker" type="file" hidden accept=".json"/>
+  <input id="batch-picker" type="file" multiple hidden accept=".glb,.gltf,.png,.jpg,.jpeg,.webp"/>
+</header>
+<main id="layout">
+  <aside id="library-panel">
+    <h2>Asset Library</h2>
+    <div id="sample-buttons"></div>
+    <input id="search" type="search" placeholder="Search name / tag / SHA / category…"/>
+    <div class="row"><select id="filter-category"></select>
+    <label class="check"><input id="filter-fav" type="checkbox"/> ★ favorites</label></div>
+    <div id="library-count"></div><div id="library-list"></div>
+    <button id="btn-reset" class="danger">Reset library (clear local data)</button>
+  </aside>
+  <section id="stage-panel">
+    <div id="stage-toolbar">
+      <span id="current-label">No model loaded — open a file, drop one here, or load a sample</span>
+      <span class="spacer"></span>
+      <label class="check"><input id="toggle-bbox" type="checkbox" checked/> bounding box</label>
+      <label class="check"><input id="toggle-skeleton" type="checkbox"/> skeleton</label>
+      <label class="check"><input id="toggle-wire" type="checkbox"/> wireframe</label>
+      <button id="btn-frame">Frame</button>
+    </div>
+    <div id="viewport"></div>
+    <div id="anim-bar">
+      <strong>Animation</strong><select id="anim-select"></select>
+      <button id="anim-play">▶ Play</button><button id="anim-pause">⏸ Pause</button><button id="anim-stop">⏹ Stop</button>
+      <input id="anim-scrub" type="range" min="0" max="1000" value="0"/>
+      <span id="anim-time">0.00s</span>
+    </div>
+    <div id="status-bar" role="status"></div>
+  </section>
+  <aside id="inspector-panel">
+    <nav id="tabs">
+      <button data-tab="inspect" class="tab active">Inspect</button>
+      <button data-tab="validate" class="tab">Validate</button>
+      <button data-tab="prepare" class="tab">Prepare</button>
+      <button data-tab="entry" class="tab">Entry</button>
+    </nav>
+    <section id="tab-inspect" class="tabpage">
+      <h3>Model information</h3><table id="info-table"></table>
+      <h3>Meshes</h3><div id="mesh-list"></div>
+      <h3>Materials &amp; textures</h3><div id="material-list"></div>
+      <h3>Skeleton hierarchy</h3><div id="bone-tree"></div>
+      <h3>Animation clips</h3><div id="clip-list"></div>
+    </section>
+    <section id="tab-validate" class="tabpage" hidden>
+      <h3>Asset validation <span id="validation-overall"></span></h3>
+      <p class="hint">Default thresholds (src/config.ts): triangles warn 100k / fail 500k · texture warn 2048 / fail 4096 · file warn 10MB / fail 50MB · dimension warn 100 / fail 1000.</p>
+      <div id="validation-list"></div>
+    </section>
+    <section id="tab-prepare" class="tabpage" hidden>
+      <h3>Prepare current asset</h3>
+      <p class="hint">Original file is never mutated. Processed output becomes a new version with its own derivative SHA-256.</p>
+      <button id="btn-export-glb" class="primary">Export GLB (embedded textures) + save as new version</button>
+      <h4>Texture resize / convert</h4>
+      <div class="row"><label>Max dim <select id="tex-max"><option>256</option><option>512</option><option selected>1024</option><option>2048</option></select></label>
+      <label>Format <select id="tex-format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+      <label class="check"><input id="tex-pot" type="checkbox"/> force power-of-two</label></div>
+      <button id="btn-convert-tex">Convert selected texture entry</button>
+      <h4>Batch processing</h4>
+      <button id="btn-batch">Batch import + validate files…</button>
+      <div id="batch-results"></div>
+      <h4>Processing history</h4><div id="history-list"></div>
+    </section>
+    <section id="tab-entry" class="tabpage" hidden>
+      <h3>Library entry / metadata</h3>
+      <div id="entry-empty">Select or load an asset first.</div>
+      <div id="entry-form" hidden>
+        <label class="field">Name <span class="row"><input id="entry-name"/><button id="btn-suggest-name">Suggest</button></span></label>
+        <label class="field">Category <select id="entry-category"></select></label>
+        <label class="field">Identity (only a human confirms) <select id="entry-identity">
+          <option>UNKNOWN</option><option>CANDIDATE</option><option>CONFIRMED</option></select></label>
+        <div class="row"><button id="btn-favorite">☆ Favorite</button><button id="btn-delete-entry" class="danger">Delete entry</button></div>
+        <label class="field">Paired texture <select id="entry-pairing"></select></label>
+        <label class="field">Pairing status (name similarity never = VERIFIED) <select id="entry-pairing-status">
+          <option>UNKNOWN</option><option>CANDIDATE</option><option>VERIFIED</option></select></label>
+        <div class="row"><button id="btn-suggest-pairing">Suggest pairing by name (CANDIDATE only)</button>
+        <button id="btn-verify-pairing">✓ I verified this pairing</button></div>
+        <div class="field"><span>Tags</span><div id="tag-list"></div>
+          <span class="row"><input id="tag-input" placeholder="new tag, Enter"/><button id="btn-add-tag">Add</button></span></div>
+        <label class="field">Note <textarea id="entry-note" rows="3"></textarea></label>
+        <h4>Versions (old versions + SHAs retained)</h4><div id="version-list"></div>
+      </div>
+    </section>
+  </aside>
+</main>
+<div id="drop-overlay" hidden>Drop files to import</div>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

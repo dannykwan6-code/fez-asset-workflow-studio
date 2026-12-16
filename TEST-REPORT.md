@@ -1,0 +1,87 @@
+# MUSE-10 — Technical Completion / Test Report (2026-12-16)
+
+## What was built
+Standalone TS+Three.js+Vite app at `~/workspace/fez-asset-workflow-studio/`,
+dev port **5180** (preview 4180). Viewer (GLB/glTF/texture load, drag-drop,
+orbit/pan/zoom, bbox/skeleton/wireframe, dimensions, mesh/material/texture
+panels, skeleton tree, animation play/pause/stop/scrub), validation
+(10 checks, PASS/WARNING/FAIL, thresholds in `src/config.ts`), preparation
+(GLB export embedded textures, canvas texture resize/convert PNG/JPEG/WebP
++force-POT, batch import+validate, naming suggestion, metadata editing,
+original preservation, history log), library (9 categories, search/filter,
+tags, favorites, pairing VERIFIED/CANDIDATE/UNKNOWN with name-similarity
+capped at CANDIDATE, version management with dual SHA-256, manifest
+import/export, localStorage+IndexedDB persistence), MUSE-06-compatible
+package export, procedural + external licensed samples, standalone
+single-file build. Main game and MUSE-04/05/06/07/08 untouched (MUSE-06
+only run read-only from its existing dist for the round-trip).
+
+## Real external asset test
+- **Fox.glb** (Khronos glTF Sample Assets; CC0 model / CC-BY rig, animation,
+  conversion — verified in the model's README Legal section; see
+  LICENSES/ATTRIBUTION.md): loaded via UI, inspected (1 mesh, 1,728 verts,
+  576 tris, 24 bones, Survey/Walk/Run clips, dims 25.185×79.029×154.720 →
+  scale WARNING), organized (favorite, tag, pairing), GLB re-exported,
+  package exported, imported into MUSE-06 UI, file attached, **model
+  rendered in MUSE-06** (screenshot 08).
+- **Avocado_baseColor.png** (Khronos, CC0, 2048×2048): loaded via UI as
+  texture, converted to 512×512 WebP via UI, paired with Fox
+  (CANDIDATE → explicit VERIFIED), imported into MUSE-06, PNG attached,
+  texture preview + 2048×2048 + original SHA shown (screenshot 09).
+- Procedural vs external labelled separately in library badges, manifest
+  (`origin:` tag + `muse10.origin` + attribution in note), README, report.
+
+## Automated tests
+- Vitest: **25/25 passed** (2 files). Validation thresholds tested on both
+  sides of every boundary (triangles/texture/file-size/scale/degenerate
+  ratio) + negative controls (invalid file, corrupted manifest, dangling
+  pairing, invalid pairingStatus never upgraded, name-similarity pairing
+  capped at CANDIDATE, original-only version export regression).
+- MUSE-06 parser compatibility test imports the **real sibling**
+  `fez-asset-browser/src/catalog.ts` read-only (skips only if sibling absent).
+- Production build: success. Standalone single-file: 693,995 bytes,
+  verified offline via `file://` in headless Chromium.
+
+## Browser verification (UI-only, scripts/verify.mjs)
+**25/25 checks passed, 0 console/page errors, 21 UI transitions driven**
+(clicks, file-chooser, form fields, selects, keyboard scrub — internal
+hooks used only to read assertions):
+open app → click external Fox → Play/Pause/scrub animation → skeleton/bbox
+toggles → Validate tab → Entry favorite+tag → click external PNG → select
+Fox, select paired texture (CANDIDATE), click verify (VERIFIED) → convert
+texture 512 WebP (download) → export GLB (download, glTF magic) → version
+history dual-SHA → procedural character (skeleton+clips) → flawed sample
+(FAIL 1 / WARNING 4 / PASS 5) → batch file-chooser 2/2 → library search
+"external" → export package (6 entries, download) → **real page reload**
+(tag/favorite persist) → **MUSE-06: click 匯入檔案, file-chooser package,
+search Fox, click card (角色 category, original SHA d97044e7…, origin tag,
+attribution, VERIFIED pairing, [MUSE-10] note asserted), click 附加檔案,
+attach Fox.glb, model preview asserted not-awaiting + screenshot; search
+Avocado, click card, attach PNG, texture/dimensions asserted** →
+standalone file:// procedural sample.
+Evidence: `verify-results.json`, `evidence/muse10-asset-package.json` +
+exported GLB/WebP, screenshots 01–10.
+
+### Untriggered in UI verification (not counted as verified)
+Drag-and-drop file drop (file-chooser path used instead), mouse
+orbit/pan/zoom gestures, wireframe toggle, Frame button, suggest-name /
+suggest-pairing buttons, delete/reset, MUSE-10 manifest-import button
+(import logic unit-tested + MUSE-06-side UI-proven), `.gltf` external-ref
+file (missing-ref check unit-tested only).
+
+## MUSE-06 compatibility proof
+True UI round-trip above (not parser-only): package produced by clicking
+Export in MUSE-10 was imported through MUSE-06's real import button/file
+input in a fresh browser context; model, texture, category (角色/貼圖),
+metadata, hashes, pairing and attribution displayed; attaching the real
+files rendered previews. First attempt exposed a real defect (exported
+version hash dedupe-blocked file attach, preview stuck at 等待檔案） —
+fixed in the exporter with a regression test, then re-verified 25/25.
+Format gaps documented in README (category mapping, note summary +
+`muse10` extension, derivative-only core versions).
+
+## Limitations
+External `.gltf` sibling refs not auto-resolved (reported as FAIL);
+canvas texture-conversion quality is browser-dependent; no Windows/Dell
+real-machine or real-GPU FPS test; standalone build does not embed external
+samples (use file picker); identity stays UNKNOWN until a human confirms.

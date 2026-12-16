@@ -1,0 +1,158 @@
+{
+  "at": "2026-12-16T04:09:47.748Z",
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "results": [
+    {
+      "name": "app loads, empty library",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "external Fox inspected: bones + animations + origin label",
+      "pass": true,
+      "detail": " Model informationFileFox.glbFormatGLBSize162,852 bytesOriginexternal — Fox: model © 2014 PixelMannen, CC0 1.0; rigging & animation © 2014 tomkranis, CC BY 4.0; glTF conversion © 2017 AsoboStudio & scurest, CC BY 4.0. So"
+    },
+    {
+      "name": "library labels origin=external, category=character",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "animation play advances time; pause+scrub via UI",
+      "pass": true,
+      "detail": "time=0.97s / 3.42s"
+    },
+    {
+      "name": "validation checks rendered with PASS/WARNING/FAIL badges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "favorite + tag applied via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "external PNG in library as texture/external",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manual pairing starts CANDIDATE (not auto-VERIFIED)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit user click marks pairing VERIFIED",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "texture converted+downloaded via UI",
+      "pass": true,
+      "detail": "tex-External-PNG-texture-Avocado-baseColor-Khronos-CC0-512x512.webp"
+    },
+    {
+      "name": "GLB exported via UI with glTF magic",
+      "pass": true,
+      "detail": "char-External-GLB-Fox-Khronos-glTF-Sample-Assets-CC0-model-CC-BY-riganimation-prepared.glb magic=glTF"
+    },
+    {
+      "name": "version history shows original + derivative SHA separately",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural character: skeleton tree + wave/idle clips + SAMPLE label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flawed sample shows FAIL (scale) + WARNINGs",
+      "pass": true,
+      "detail": " Asset validation FAIL · PASS 5 / WARNING 4 / FAIL 1 Default thresholds (src/config.ts): triangles warn 100k / fail 500k · texture warn 2048 / fail 4096 · file warn 10MB / fail 50MB · dimension warn 1"
+    },
+    {
+      "name": "batch import+validate via UI 2/2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search filters to external assets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "package exported via UI",
+      "pass": true,
+      "detail": "entries=6"
+    },
+    {
+      "name": "library + tag survive REAL reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "zero console/page errors in MUSE-10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MUSE-06 UI imported package: Fox entry visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MUSE-06 inspector: category 角色(character) + original SHA + origin tag + attribution",
+      "pass": true,
+      "detail": " 檢視器 Inspector 喺左邊揀一個素材。 External GLB — Fox (Khronos glTF Sample Assets, CC0 model / CC-BY rig+animation) 角色UNKNOWN等待檔案配對 VERIFIED★ 收藏 原始檔名char-External-GLB-Fox-Khronos-glTF-Sample-Assets-CC0-model-CC-BY-riganimation-prepared.glb來源MUSE-10 Asset Workflow Studio export身份狀態UNKNOWN（未確認，勿當定案）格式GLB尺寸1024 "
+    },
+    {
+      "name": "MUSE-06 inspector: pairing VERIFIED + [MUSE-10] summary in note",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MUSE-06 model preview after attaching Fox.glb (file attached, not awaiting)",
+      "pass": true,
+      "detail": " 視角 等角 正面 側面 俯視 線框 同步鏡頭 A B 拖放檔案到此處匯入 · 左鍵旋轉 · 滾輪縮放 · 右鍵平移 External GLB — Fox (Khronos glTF Sample Assets, CC0 model / CC-BY rig+animation) v2 [UNKNOWN] — 「Fox.glb」已作為「External GLB — Fox (Khronos glTF"
+    },
+    {
+      "name": "MUSE-06 texture entry: type texture + dimensions/hash visible",
+      "pass": true,
+      "detail": " 檢視器 Inspector 喺左邊揀一個素材。 External PNG texture — Avocado baseColor (Khronos, CC0) 貼圖UNKNOWNPNGv2/2 版 原始檔名Avocado_baseColor.png來源MUSE-10 Asset Workflow Studio export身份狀態UNKNOWN（未確認，勿當定案）格式PNG尺寸2048 × 2048 px檔案大小3.01 MB原始 SHA-256385dce948c3b9e8bc93e1c930d796e72b0"
+    },
+    {
+      "name": "standalone single-file works offline via file:// (procedural sample)",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "uiTransitions": [
+    "open MUSE-10 app",
+    "click \"External GLB — Fox\" sample button",
+    "click Play, then Pause, then scrub with keyboard",
+    "toggle skeleton + bounding-box checkboxes",
+    "click Validate tab",
+    "Entry tab: click Favorite, type tag + click Add",
+    "click \"External PNG texture — Avocado\" button",
+    "click Fox library item; Entry tab; select paired texture; click verify-pairing",
+    "click texture item; Prepare tab; set max-dim/format; click Convert",
+    "click Fox item; Prepare tab; click Export GLB",
+    "click procedural character sample; Inspect tab",
+    "click deliberately-flawed sample; Validate tab",
+    "Prepare tab; click Batch; file-chooser picks weapon+environment GLBs",
+    "type \"external\" in library search",
+    "click \"Export package (MUSE-06 manifest)\"",
+    "reload page; search \"roundtrip\" tag",
+    "MUSE-06: click 匯入檔案 button; file-chooser picks muse10-asset-package.json",
+    "MUSE-06: search \"Fox\"; click Fox catalog card",
+    "MUSE-06: click 附加檔案 (attach); file-chooser picks Fox.glb",
+    "MUSE-06: search Avocado; click texture card; attach PNG",
+    "standalone file:// : click procedural weapon sample"
+  ],
+  "consoleErrors": [],
+  "muse06RoundTrip": true
+}
