@@ -68,6 +68,13 @@ Asset identity is the **original SHA-256**, never the filename:
   favorite, pairing, attribution, origin; tags are unioned) and incoming
   data only fills blanks. Stats/validation refresh from the newly parsed
   file. Repeated import of the same manifest is idempotent.
+- Exact-repeat file import checks the stored blob, not just metadata: if
+  the existing version already has a valid IndexedDB blob, nothing is
+  rewritten; if the blob is missing/corrupt (e.g. the entry came from a
+  manifest import, which carries metadata only, possibly with an empty
+  `blobKey`), the file is **backfilled onto the existing version**
+  (allocating a `blobKey` if empty) with no new version and entry ID /
+  history / provenance preserved, so it previews after reload.
 
 Manifest import deep-validates all nested fields it consumes (versions,
 stats, validation, tags, hashes, extension block) at runtime — TypeScript

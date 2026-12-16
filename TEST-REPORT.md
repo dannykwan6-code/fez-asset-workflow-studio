@@ -114,3 +114,27 @@ Not re-run for MUSE-10A: the headless UI verification (`npm run verify`)
 and MUSE-06 UI round-trip — the import UI wiring change is covered by unit
 tests for the underlying logic, but the browser flow itself was not
 re-driven in this change and is not claimed as verified here.
+
+### PR #2 review round 1 — REQUEST CHANGES addressed
+- **P1 duplicate blob backfill:** file-import persistence extracted to
+  `src/importer.ts` (`persistImportedEntry`, used by `main.ts` importFile).
+  Exact-repeat import now checks blob existence: valid existing blob =>
+  no new version, no rewrite; missing/corrupt blob (manifest-only entry,
+  empty or dangling `blobKey`) => file backfilled onto the existing
+  version, `blobKey` allocated if empty, entry ID/history/provenance
+  preserved. Regression tests drive the real `storage.ts` IndexedDB
+  implementation (fake-indexeddb devDependency added for Node tests),
+  including simulated reload (localStorage metadata + IndexedDB blob,
+  SHA-256 of retrieved bytes matches). Before fix: 3 failed / 1 passed;
+  after fix: **4/4 passed**.
+- **A2 split malformed tests:** every malformed nested stats field
+  (meshes/materials/textures/animations/boneNames/missingExternalRefs
+  members + scalar stats fields) and malformed/missing required version
+  fields now has its own entry/test asserting a field-specific per-entry
+  error, so early return cannot mask later fields.
+- **C unchanged** (no new test found a problem).
+- `npm test` — **95/95 passed** (66 manifest-integrity incl. 49 split
+  cases, 4 import-blob-backfill, 23 workflow, 2 MUSE-06 compat).
+- `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
+- UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
+  in this round; only logic/storage-level tests were executed.

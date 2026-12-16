@@ -38,7 +38,7 @@ describe('A. safe manifest parsing (malformed nested data never crashes)',()=>{
   });
   it('malformed stats/validation are dropped with errors; export afterwards does not crash',()=>{
     const r=parseManifest({entries:[{name:'x',originalSha256:SHA_A,muse10:{
-      stats:{dimensions:'huge',meshes:[null]},
+      stats:{...validStats(),dimensions:'huge'},
       validation:{checks:[{id:'a',label:'A',status:'MAYBE',detail:'d'}],pass:0,warning:0,fail:0,overall:'PASS'},
     }}]});
     expect(r.entries).toHaveLength(1);
@@ -201,5 +201,82 @@ describe('C. consistent MUSE-06 current-version export',()=>{
     // …while the muse10 extension keeps the complete history incl. SHA_D.
     expect(m.entries[0].muse10.versions.map((v:any)=>v.originalSha256)).toEqual([SHA_A,SHA_A,SHA_D]);
     expect(m.entries[0].muse10.currentVersion).toBe(3);
+  });
+});
+
+/* PR #2 review A: each malformed nested field in its OWN entry, so an
+ * early return on one field can never mask another. Every case asserts
+ * the per-entry error names the specific field, the malformed stats /
+ * version is dropped, and a good entry in the same file still imports. */
+describe('A2. split malformed nested-field tests (each field genuinely triggers)',()=>{
+  const good={name:'good',originalSha256:SHA_B};
+  const statsCases:[string,Record<string,unknown>][]=[
+    ['fileName',{fileName:42}],['format',{format:null}],['fileSizeBytes',{fileSizeBytes:'big'}],
+    ['valid',{valid:'yes'}],['parseError',{parseError:42}],
+    ['dimensions',{dimensions:'huge'}],['dimensions',{dimensions:{x:1,y:'2',z:1}}],
+    ['center',{center:[0,1,0]}],['meshCount',{meshCount:'1'}],['vertexCount',{vertexCount:-1}],
+    ['triangleCount',{triangleCount:1.5}],['boneCount',{boneCount:null}],
+    ['meshes',{meshes:[null]}],
+    ['meshes',{meshes:[{name:1,vertices:24,triangles:12,hasNormals:true,hasUVs:true,degenerateTriangles:0}]}],
+    ['meshes',{meshes:[{name:'m',vertices:'24',triangles:12,hasNormals:true,hasUVs:true,degenerateTriangles:0}]}],
+    ['meshes',{meshes:[{name:'m',vertices:24,triangles:12,hasNormals:'yes',hasUVs:true,degenerateTriangles:0}]}],
+    ['meshes',{meshes:'none'}],
+    ['materials',{materials:[null]}],
+    ['materials',{materials:[{name:'mat',type:'MeshStandardMaterial',hasMap:'yes'}]}],
+    ['materials',{materials:[{name:'mat',type:7,hasMap:true}]}],
+    ['textures',{textures:[null]}],
+    ['textures',{textures:[{name:'t',width:'256',height:256}]}],
+    ['textures',{textures:[{name:'t',width:256,height:-1}]}],
+    ['textures',{textures:[{name:'t',width:256,height:256,embedded:'yes'}]}],
+    ['boneNames',{boneNames:[42]}],['boneNames',{boneNames:'root'}],
+    ['animations',{animations:[null]}],
+    ['animations',{animations:[{name:'idle',duration:'3',tracks:10}]}],
+    ['animations',{animations:[{name:'idle',duration:3,tracks:1.5}]}],
+    ['missingExternalRefs',{missingExternalRefs:[null]}],
+    ['missingExternalRefs',{missingExternalRefs:'tex.png'}],
+    ['upAxisSuspect',{upAxisSuspect:'yes'}],
+  ];
+  it.each(statsCases)('malformed stats.%s (%j) dropped with field-specific error, good entry imports',
+    (field,patch)=>{
+      const r=parseManifest({entries:[{name:'bad',originalSha256:SHA_A,
+        muse10:{stats:{...validStats(),...patch}}},good]});
+      expect(r.entries.map(e=>e.name)).toEqual(['bad','good']);
+      expect(r.entries[0].stats).toBeNull();
+      expect(r.errors.join(' ')).toMatch(new RegExp(`entries\\[0\\] "bad": muse10\\.stats\\.${field}\\b`));
+      expect(()=>exportManifest(r.entries)).not.toThrow();
+    });
+
+  const versionBase={version:1,filename:'x.glb',originalSha256:SHA_A,derivativeSha256:null,
+    sizeBytes:10,format:'GLB',importedAt:'2026-12-16T00:00:00.000Z',blobKey:'x',note:''};
+  const versionCases:[string,Record<string,unknown>][]=[
+    ['originalSha256',{originalSha256:undefined}],          // required field missing
+    ['originalSha256',{originalSha256:null}],
+    ['originalSha256',{originalSha256:'xyz'}],
+    ['sizeBytes',{sizeBytes:undefined}],                      // required field missing
+    ['sizeBytes',{sizeBytes:'10'}],['sizeBytes',{sizeBytes:-1}],
+    ['derivativeSha256',{derivativeSha256:42}],
+    ['derivativeSha256',{derivativeSha256:'not-a-hash'}],
+    ['version',{version:0}],['version',{version:1.5}],['version',{version:'1'}],
+    ['filename',{filename:42}],['format',{format:42}],
+    ['importedAt',{importedAt:42}],['blobKey',{blobKey:42}],['note',{note:{x:1}}],
+  ];
+  it.each(versionCases)('malformed/missing version.%s (%j) skipped with field-specific error, good entry imports',
+    (field,patch)=>{
+      const v:Record<string,unknown>={...versionBase,...patch};
+      if(patch[field]===undefined) delete v[field];
+      const r=parseManifest({entries:[{name:'bad',muse10:{versions:[v]}},good]});
+      expect(r.entries.map(e=>e.name)).toEqual(['bad','good']);
+      expect(r.entries[0].versions).toEqual([]);
+      expect(r.errors.join(' ')).toMatch(new RegExp(`entries\\[0\\] "bad": muse10\\.versions\\[0\\]\\.${field}\\b`));
+    });
+
+  it('one malformed version does not drop a valid sibling version',()=>{
+    const r=parseManifest({entries:[{name:'x',muse10:{versions:[
+      {...versionBase,meshes:[null]}, // unknown extra field: ignored, version valid
+      {...versionBase,version:2,originalSha256:SHA_C,sizeBytes:'big'},
+    ]}}]});
+    expect(r.entries[0].versions).toHaveLength(1);
+    expect(r.entries[0].versions[0].originalSha256).toBe(SHA_A);
+    expect(r.errors.join(' ')).toMatch(/versions\[1\]\.sizeBytes/);
   });
 });
