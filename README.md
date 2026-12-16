@@ -63,7 +63,14 @@ Asset identity is the **original SHA-256**, never the filename:
 - Same filename with a **different** SHA is a separate entry — unrelated
   assets are never silently merged or overwritten. Manifest merge follows
   the same rule (name alone never matches; an id only matches when the
-  original-SHA sets do not conflict).
+  valid original-SHA sets do not conflict).
+- An **invalid** SHA-256 never establishes identity: identical malformed
+  `originalSha256` values (`"not-a-hash"`, `""`, missing) do **not** match,
+  so such an asset becomes a separate entry instead of merging into an
+  unrelated one. Original-hash identity requires both values to be valid
+  SHA-256 (compared case-insensitively after validation). Derivative-hash
+  version equality: both absent may match; if either is present (empty
+  string counts as present) both must be valid and match.
 - On a match, existing user metadata/provenance wins (name, category,
   favorite, pairing, attribution, origin; tags are unioned) and incoming
   data only fills blanks. Stats/validation refresh from the newly parsed

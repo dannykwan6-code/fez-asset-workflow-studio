@@ -294,15 +294,24 @@ describe('P1 round 2 adversarial: large blob + invalid recorded hash',()=>{
     expect(await sha256Hex(await (await getBlob('big-entry'))!.arrayBuffer())).toBe(bigSha);
   });
 
-  it('invalid recorded originalSha256 never crashes and is not trusted as valid',async ()=>{
+  it('invalid recorded originalSha256 never crashes and never establishes identity (round 3)',async ()=>{
+    // Round 3 correction: identical invalid hashes are NOT the same asset.
+    // The incoming file must become a NEW entry with its blob stored; the
+    // legacy invalid-hash entry and its blob stay untouched. (Previously
+    // this test wrongly expected action 'duplicate' + backfill.)
     const base=blankEntry({id:'bad-hash-entry',name:'Bad',category:'unknown'});
     const existing=appendVersion(base,{filename:'bad.glb',originalSha256:'not-a-hash',sizeBytes:fileBytes.length,format:'GLB'}).entry;
     await putBlob('bad-hash-entry',file());
     const incoming=appendVersion(blankEntry({name:'Bad'}),
       {filename:'bad.glb',originalSha256:'not-a-hash',sizeBytes:fileBytes.length,format:'GLB'}).entry;
     const r=await persistImportedEntry([existing],incoming,file(),{putBlob,getBlob});
-    expect(r.action).toBe('duplicate');
-    expect(r.blobAction).toBe('backfilled'); // unprovable => repaired, no crash
+    expect(r.action).toBe('created');
+    expect(r.blobAction).toBe('stored');
+    expect(r.entries).toHaveLength(2);
+    expect(r.entries[0].id).toBe('bad-hash-entry');
+    expect(r.entries[0].versions).toHaveLength(1);
     expect(r.entry.versions).toHaveLength(1);
+    const stored=await getBlob(r.entry.versions[0].blobKey);
+    expect(new Uint8Array(await stored!.arrayBuffer())).toEqual(fileBytes);
   });
 });

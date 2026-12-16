@@ -175,3 +175,32 @@ re-driven in this change and is not claimed as verified here.
 - `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
 - UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
   in this round; no browser QA is claimed.
+
+## MUSE-10A round 3 (PR #2 third review REQUEST CHANGES)
+- Blocking issue: `sameHash()` treated identical invalid strings as equal
+  (`"not-a-hash"`/`""`), so malformed `originalSha256` could merge
+  unrelated entries. Split into `sameOriginalHash` (both must be valid
+  SHA-256, case-insensitive after validation; invalid/empty/null/missing
+  never match) and `sameDerivativeHash` (both absent may match; either
+  present — empty string counts as present — requires both valid and
+  matching). Every call site audited: `appendVersion` exact-duplicate,
+  `upsertImportedEntry` identity lookup, `mergeLibrary` identity set +
+  version union, `persistImportedEntry` exact-version lookup. Merge
+  identity/conflict sets now contain only valid hashes. Hash-verification
+  and blobKey collision protections unchanged.
+- New `tests/hash-identity.test.ts` (24 tests): identical invalid / empty /
+  missing / null / whitespace-padded / 63- and 65-char / non-hex original
+  hashes do not merge; valid upper/lowercase still matches; absent
+  derivative pair matches; invalid/empty/one-sided derivative does not
+  establish version equality; appendVersion and manifest-merge paths;
+  persist path creates a new entry and stores the blob, legacy entry and
+  blob untouched. The round-2 test that wrongly expected
+  `action === "duplicate"` for identical invalid hashes was corrected to
+  `created`/`stored`.
+- Before/after: new suite **15 failed / 9 passed** before the fix,
+  **24/24 passed** after.
+- `npm test` — **129/129 passed** (66 manifest-integrity, 24
+  hash-identity, 14 import-blob-backfill, 23 workflow, 2 MUSE-06 compat).
+- `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
+- UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
+  in this round; no browser QA is claimed.

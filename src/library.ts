@@ -16,10 +16,22 @@ export function filterLibrary(entries:LibraryEntry[], f:LibraryFilter):LibraryEn
 }
 
 /* ---------- versions: re-import never silently overwrites ---------- */
-/** Hash identity is case-insensitive: manifest parsing normalizes to
- *  lowercase, but legacy/hand-edited stored records may carry uppercase. */
-export const sameHash=(a:string|null|undefined,b:string|null|undefined)=>
-  (a??null)===(b??null)||(!!a&&!!b&&a.toLowerCase()===b.toLowerCase());
+/** Hash identity (MUSE-10A round 3): an INVALID SHA-256 must never
+ *  establish identity — identical malformed strings ("not-a-hash", "")
+ *  are not the same asset. Two comparators, by field kind:
+ *  - sameOriginalHash (required identity): BOTH values must be valid
+ *    SHA-256; compared case-insensitively only after validation
+ *    (manifest parsing normalizes to lowercase, but legacy/hand-edited
+ *    stored records may carry uppercase). Invalid/empty/null/missing
+ *    never match.
+ *  - sameDerivativeHash (optional): both absent (null/undefined) may
+ *    match; if either is present — empty string counts as present —
+ *    both must be valid SHA-256 and match case-insensitively. Invalid
+ *    derivative hashes never establish version equality. */
+export const sameOriginalHash=(a:string|null|undefined,b:string|null|undefined)=>
+  isValidSha256(a)&&isValidSha256(b)&&a.toLowerCase()===b.toLowerCase();
+export const sameDerivativeHash=(a:string|null|undefined,b:string|null|undefined)=>
+  (a==null&&b==null)||(isValidSha256(a)&&isValidSha256(b)&&a.toLowerCase()===b.toLowerCase());
 /** Allocated blobKey must not collide with a key another version of this
  *  entry already records (stale/manifest-supplied keys included), or the
  *  new blob would overwrite that version's file. */
@@ -31,8 +43,8 @@ function uniqueBlobKey(entry:LibraryEntry,n:number):string{
 }
 export function appendVersion(entry:LibraryEntry, file:{filename:string;originalSha256:string;derivativeSha256?:string|null;sizeBytes:number;format:string;note?:string}):
   {entry:LibraryEntry;duplicateOf:number|null}{
-  const dup=entry.versions.find(v=>sameHash(v.originalSha256,file.originalSha256)&&
-    sameHash(v.derivativeSha256,file.derivativeSha256));
+  const dup=entry.versions.find(v=>sameOriginalHash(v.originalSha256,file.originalSha256)&&
+    sameDerivativeHash(v.derivativeSha256,file.derivativeSha256));
   if(dup) return {entry,duplicateOf:dup.version};
   const n=entry.versions.length+1;
   const v={version:n,filename:file.filename,originalSha256:file.originalSha256,
@@ -49,6 +61,9 @@ export function appendVersion(entry:LibraryEntry, file:{filename:string;original
      Otherwise the version is appended to the existing entry.
    - same filename with a different original SHA => a separate entry;
      unrelated assets are never silently merged or overwritten.
+   - an invalid/empty/missing original SHA never establishes identity:
+     identical malformed hashes do NOT match, so such an incoming asset
+     becomes a separate entry (no crash, provenance preserved).
    - on a match, existing user metadata wins (name, category unless
      'unknown', tags unioned, favorite, pairing, attribution, origin);
      incoming attribution only fills a blank. Stats/validation refresh
@@ -57,7 +72,7 @@ export interface UpsertResult { entries:LibraryEntry[]; entry:LibraryEntry;
   action:'created'|'duplicate'|'version-appended' }
 export function upsertImportedEntry(entries:LibraryEntry[],incoming:LibraryEntry):UpsertResult{
   const incVersion=incoming.versions[incoming.versions.length-1];
-  const idx=incVersion?entries.findIndex(e=>e.versions.some(v=>sameHash(v.originalSha256,incVersion.originalSha256))):-1;
+  const idx=incVersion?entries.findIndex(e=>e.versions.some(v=>sameOriginalHash(v.originalSha256,incVersion.originalSha256))):-1;
   if(idx<0) return {entries:[...entries,incoming],entry:incoming,action:'created'};
   const existing=entries[idx];
   const appended=incVersion?appendVersion(existing,{filename:incVersion.filename,
@@ -429,19 +444,22 @@ export function parseManifest(data:unknown):ImportResult{
 }
 
 /** Merge imported manifest entries into the current library (MUSE-10A rule):
- *  identity is original SHA-256 (any version) or an id whose original-SHA
- *  sets do not conflict. Name alone NEVER matches — same filename with a
+ *  identity is a VALID original SHA-256 (any version) or an id whose valid
+ *  original-SHA sets do not conflict. Invalid hashes establish neither
+ *  identity nor conflict; a shared id alone may still merge (id identity),
+ *  but invalid-hash versions are never deduped as exact duplicates. Name alone NEVER matches — same filename with a
  *  different SHA stays a separate entry. On a match, version history is
  *  unioned with exact (original, derivative) duplicates removed, existing
  *  user metadata/provenance wins and incoming fills blanks; currentVersion
  *  moves only when new versions were appended. */
 export function mergeLibrary(current:LibraryEntry[],incoming:LibraryEntry[]):LibraryEntry[]{
   const result=current.map(e=>({...e,tags:[...e.tags],versions:e.versions.map(v=>({...v}))}));
-  const originalShas=(e:LibraryEntry)=>new Set(e.versions.map(v=>v.originalSha256.toLowerCase()));
+  const originalShas=(e:LibraryEntry)=>new Set(e.versions.map(v=>v.originalSha256)
+    .filter(isValidSha256).map(h=>h.toLowerCase())); // invalid hashes never establish identity
   const idMap=new Map<string,string>(); // incoming id -> final id
   for(const inc of incoming){
     const incShas=originalShas(inc);
-    let idx=result.findIndex(e=>e.versions.some(v=>incShas.has(v.originalSha256.toLowerCase())));
+    let idx=result.findIndex(e=>e.versions.some(v=>isValidSha256(v.originalSha256)&&incShas.has(v.originalSha256.toLowerCase())));
     if(idx<0){
       const byId=result.findIndex(e=>e.id===inc.id);
       if(byId>=0){
@@ -455,7 +473,7 @@ export function mergeLibrary(current:LibraryEntry[],incoming:LibraryEntry[]):Lib
       const mergedVersions=[...ex.versions];
       let appended=false;
       for(const v of inc.versions)
-        if(!mergedVersions.some(x=>sameHash(x.originalSha256,v.originalSha256)&&sameHash(x.derivativeSha256,v.derivativeSha256))){
+        if(!mergedVersions.some(x=>sameOriginalHash(x.originalSha256,v.originalSha256)&&sameDerivativeHash(x.derivativeSha256,v.derivativeSha256))){
           mergedVersions.push({...v,version:mergedVersions.length+1}); appended=true;
         }
       result[idx]={...ex,

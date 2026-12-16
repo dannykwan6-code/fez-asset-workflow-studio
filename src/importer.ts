@@ -1,5 +1,5 @@
 import type { LibraryEntry, AssetVersion } from './types';
-import { upsertImportedEntry, UpsertResult, sameHash } from './library';
+import { upsertImportedEntry, UpsertResult, sameOriginalHash, sameDerivativeHash } from './library';
 import { sha256Hex, isValidSha256 } from './sha';
 
 /** Blob persistence for file import (MUSE-10A, incl. PR #2 review P1s).
@@ -78,8 +78,8 @@ export async function persistImportedEntry(
   // Duplicate: locate the exact existing version this file duplicates
   // (original + derivative pair, hash comparison case-insensitive).
   const inc=incoming.versions[incoming.versions.length-1];
-  const version=entry.versions.find(v=>sameHash(v.originalSha256,inc.originalSha256)
-    &&sameHash(v.derivativeSha256,inc.derivativeSha256))
+  const version=entry.versions.find(v=>sameOriginalHash(v.originalSha256,inc.originalSha256)
+    &&sameDerivativeHash(v.derivativeSha256,inc.derivativeSha256))
     ??entry.versions[entry.versions.length-1];
   // The blob stored under this version's key is the derivative file when
   // the version is derivative-bearing, else the original file.
