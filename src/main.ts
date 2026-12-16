@@ -9,6 +9,7 @@ import { inspectScene, invalidStats, boneTree, BoneNode } from './inspect';
 import { filterLibrary, appendVersion, suggestPairing, setPairing, suggestName, exportManifest, parseManifest, mergeLibrary } from './library';
 import { sha256Hex } from './sha';
 import { saveLibrary, loadLibrary, saveHistory, loadHistory, putBlob, getBlob, deleteBlob } from './storage';
+import { persistImportedEntry } from './importer';
 import { SAMPLES } from './samples';
 import { convertTexture, runBatch, TexFormat } from './prepare';
 
@@ -163,12 +164,22 @@ async function importFile(file:File,opts:{category?:Category;sample?:boolean}={}
   } else throw new Error(`unsupported file type .${ext} (GLB/glTF/PNG/JPG/WebP/JSON manifest only)`);
   const appended=appendVersion(entry,{filename:file.name,originalSha256:originalSha,sizeBytes:file.size,format:ext.toUpperCase()});
   entry=appended.entry;
-  await putBlob(entry.versions[entry.versions.length-1].blobKey,file);
-  entries=[...entries,entry]; selectedId=entry.id; persist();
+  // Re-import identity is the original SHA-256 (MUSE-10A): an exact repeat
+  // reuses the existing entry/version instead of creating a duplicate.
+  // Duplicate with a valid stored blob writes nothing; duplicate whose
+  // blob is missing (manifest-only entry) backfills the file onto the
+  // existing version so it becomes previewable (PR #2 review P1).
+  const upserted=await persistImportedEntry(entries,entry,file,{putBlob,getBlob});
+  entries=upserted.entries; entry=upserted.entry; selectedId=entry.id;
+  persist();
   if(root) showRoot(root,clips);
-  logHistory('import',`${file.name} sha256=${originalSha.slice(0,12)}… validation=${entry.validation?.overall??'n/a'}`);
+  logHistory('import',`${file.name} sha256=${originalSha.slice(0,12)}… ${upserted.action}/${upserted.blobAction} validation=${entry.validation?.overall??'n/a'}`);
   renderAll();
-  status(`Loaded ${file.name} — validation ${entry.validation?.overall??'n/a'} (original SHA-256 ${originalSha.slice(0,16)}…)`);
+  status(upserted.blobAction==='backfilled'
+    ?`Already in library: ${file.name} (original SHA-256 ${originalSha.slice(0,16)}…) — local file was missing and has been restored to the existing version; no duplicate version created.`
+    :upserted.action==='duplicate'
+    ?`Already in library: ${file.name} (original SHA-256 ${originalSha.slice(0,16)}…) — no duplicate version created.`
+    :`Loaded ${file.name} — validation ${entry.validation?.overall??'n/a'} (original SHA-256 ${originalSha.slice(0,16)}…)`);
   return entry;
 }
 async function loadEntry(entry:LibraryEntry){

@@ -34,6 +34,10 @@ export interface LibraryEntry {
   versions:AssetVersion[]; currentVersion:number;
   stats:ModelStats|null; validation:ValidationReport|null;
   note:string; sample:boolean; origin:'procedural'|'external'|'user'; attribution?:string; createdAt:string; updatedAt:string;
+  /** Unknown `muse10` extension fields from an imported manifest, preserved
+   *  verbatim and re-exported (never silently discarded). Known fields are
+   *  modelled above and always win over same-named extension keys. */
+  extension?:Record<string,unknown>;
 }
 export interface HistoryEntry { at:string; action:string; detail:string }
 export function newId(prefix='asset'):string{
@@ -47,5 +51,6 @@ export function blankEntry(p:Partial<LibraryEntry>&{name:string}):LibraryEntry{
     pairingStatus:p.pairingStatus??'UNKNOWN', pairedTextureId:p.pairedTextureId??null,
     versions:p.versions?p.versions.map(v=>({...v})):[], currentVersion:p.currentVersion??0,
     stats:p.stats??null, validation:p.validation??null, note:p.note??'', sample:p.sample??false, origin:p.origin??(p.sample?'procedural':'user'), attribution:p.attribution,
-    createdAt:p.createdAt??now, updatedAt:p.updatedAt??now };
+    createdAt:p.createdAt??now, updatedAt:p.updatedAt??now,
+    ...(p.extension&&Object.keys(p.extension).length?{extension:{...p.extension}}:{}) };
 }

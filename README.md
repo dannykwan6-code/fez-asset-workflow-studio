@@ -53,6 +53,53 @@ server or the file picker — samples are in `samples/external/`).
    blobs in IndexedDB (own keys/DB, survives reload).
 6. **Export package** — downloads `muse10-asset-package.json`.
 
+## Import & version semantics (MUSE-10A)
+Asset identity is the **original SHA-256**, never the filename:
+- Re-importing a file whose original SHA matches any version of an existing
+  entry reuses that entry. An exact repeat (same original + derivative pair)
+  creates **no duplicate entry and no duplicate version**; a genuinely new
+  version (e.g. the original file arriving after a derivative-only record)
+  is appended to the existing entry's history.
+- Same filename with a **different** SHA is a separate entry — unrelated
+  assets are never silently merged or overwritten. Manifest merge follows
+  the same rule (name alone never matches; an id only matches when the
+  valid original-SHA sets do not conflict).
+- An **invalid** SHA-256 never establishes identity: identical malformed
+  `originalSha256` values (`"not-a-hash"`, `""`, missing) do **not** match,
+  so such an asset becomes a separate entry instead of merging into an
+  unrelated one. Original-hash identity requires both values to be valid
+  SHA-256 (compared case-insensitively after validation). Derivative-hash
+  version equality: both absent may match; if either is present (empty
+  string counts as present) both must be valid and match.
+- On a match, existing user metadata/provenance wins (name, category,
+  favorite, pairing, attribution, origin; tags are unioned) and incoming
+  data only fills blanks. Stats/validation refresh from the newly parsed
+  file. Repeated import of the same manifest is idempotent.
+- Exact-repeat file import checks the stored blob, not just metadata, and
+  "valid" means **hash-verified**: the stored bytes are read and their
+  SHA-256 must equal the hash of the file that version's `blobKey` stores
+  (`derivativeSha256` for a derivative-bearing version, `originalSha256`
+  otherwise; comparison is case-insensitive, size alone never proves
+  integrity — a same-size corrupt blob is repaired, not trusted). Only
+  then is nothing rewritten. If the blob is missing, size- or
+  hash-mismatched, or unreadable (e.g. the entry came from a manifest
+  import, which carries metadata only, possibly with an empty `blobKey`),
+  the file is **backfilled onto the existing version** (allocating a
+  `blobKey` if empty) with no new version and entry ID / history /
+  provenance preserved, so it previews after reload. A read/hash failure
+  is treated as "not proven valid" and repaired by backfill; a failure of
+  the backfill write itself still surfaces as an error. A recorded
+  `blobKey` that another entry/version also claims is never overwritten —
+  a fresh key is allocated for this version instead.
+
+Manifest import deep-validates all nested fields it consumes (versions,
+stats, validation, tags, hashes, extension block) at runtime — TypeScript
+casts are not trusted. A malformed entry is skipped, a malformed nested
+field/version is dropped, and every problem is reported as a per-entry
+error (`entries[i] "name": field reason`) in the status line/history while
+good entries in the same file still import. Malformed manifests never crash
+the app. Unknown `muse10` extension fields are preserved and re-exported.
+
 ## Import into MUSE-06 (proven by UI round-trip, screenshots 07–09)
 1. In MUSE-06 click **匯入檔案** and choose `muse10-asset-package.json`.
 2. Entries appear with category, tags (incl. `origin:external/procedural`),
@@ -76,10 +123,17 @@ favorite, sample…`) and drops unknown fields. Therefore:
   fields: summarized into `note` + tags for MUSE-06, carried losslessly in
   the `muse10` extension block (ignored by MUSE-06, read by MUSE-10).
 - MUSE-06 version records require a derivative hash and its attach flow
-  dedupes by it, so MUSE-06 core carries **derivative versions only**;
-  original-only versions stay in the `muse10` block. (Exporting
-  derivative=original was tried first and the UI round-trip proved it blocks
-  attaching the real file — fixed, with a regression test.)
+  dedupes by it, so MUSE-06 core carries **derivative versions only**
+  (renumbered 1..N); original-only versions stay in the `muse10` block.
+  (Exporting derivative=original was tried first and the UI round-trip
+  proved it blocks attaching the real file — fixed, with a regression test.)
+- MUSE-06 `currentVersion` represents the **highest-numbered
+  derivative-bearing version**; `originalFilename`, `originalSha256`,
+  `derivativeSha256`, `sizeBytes` and `format` are all derived from that
+  same selected record, even if a newer original-only version exists. With
+  no derivative version, `currentVersion` is 0 and the top-level fields
+  describe the current original. The complete history and MUSE-10's own
+  `currentVersion` are preserved in the `muse10` block.
 
 ## Samples inventory
 | Origin | File | Category | Notes |
