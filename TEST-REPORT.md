@@ -204,3 +204,44 @@ re-driven in this change and is not claimed as verified here.
 - `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
 - UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
   in this round; no browser QA is claimed.
+
+## MUSE-10A round 4 (PR #2 fourth review REQUEST CHANGES — test evidence)
+
+- Review verdict: code direction correct by inspection; blocking issue was
+  test evidence only — derivative comparator behaviour not yet proven at
+  every call site. No production code changed in this round.
+- New `tests/derivative-call-sites.test.ts` (12 tests):
+  - `mergeLibrary` version-union: both derivative hashes absent
+    (null vs undefined) deduplicates with existing record/provenance
+    surviving; identical invalid, identical empty-string, one-sided
+    (absent↔present valid) and invalid-vs-absent derivative each append
+    a distinct version with history preserved.
+  - `persistImportedEntry` exact-duplicate branch: valid original +
+    absent derivative exact repeat selects the correct version/blob,
+    `duplicate-valid`, putBlob spy proves NO rewrite, no new
+    entry/version; identical invalid / present-valid / empty-string
+    derivative mismatch is `version-appended`/`stored`, never mistaken
+    for the duplicate, original version blob untouched.
+  - Multi-version: exact matching version is v1 of 3 (not latest).
+    Corrupt v1 blob backfills v1 only (v2/v3 records and blobs
+    untouched, currentVersion stays 3); valid v1 blob with same-size
+    different-content later blobs is `duplicate-valid` with no rewrite
+    anywhere.
+- Mutation evidence (local only, reverted byte-identical, not committed):
+  - `sameDerivativeHash` mutated to identical-strings-match (old
+    semantics): new suite **3 failed / 9 passed** (merge invalid, merge
+    empty, persist identical-invalid). Restored: **12/12 passed**,
+    `src/library.ts` SHA-256 identical before/after.
+  - `persistImportedEntry` lookup mutated to always-latest-version:
+    new suite **2 failed / 10 passed** (both multi-version cases).
+    Restored byte-identical.
+- `npx vitest run tests/derivative-call-sites.test.ts` — **12/12 passed**.
+- `npm test` — **141/141 passed** (66 manifest-integrity, 24
+  hash-identity, 14 import-blob-backfill, 12 derivative-call-sites,
+  23 workflow, 2 MUSE-06 compat).
+- `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
+- Evidence qualification: these results are agent-reported from a local
+  working copy; the GitHub commit has no associated PR workflow runs
+  (no CI), so they are not independently reproduced by the review.
+- UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
+  in this round; no browser QA is claimed.
