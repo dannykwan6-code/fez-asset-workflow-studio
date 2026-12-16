@@ -16,15 +16,28 @@ export function filterLibrary(entries:LibraryEntry[], f:LibraryFilter):LibraryEn
 }
 
 /* ---------- versions: re-import never silently overwrites ---------- */
+/** Hash identity is case-insensitive: manifest parsing normalizes to
+ *  lowercase, but legacy/hand-edited stored records may carry uppercase. */
+export const sameHash=(a:string|null|undefined,b:string|null|undefined)=>
+  (a??null)===(b??null)||(!!a&&!!b&&a.toLowerCase()===b.toLowerCase());
+/** Allocated blobKey must not collide with a key another version of this
+ *  entry already records (stale/manifest-supplied keys included), or the
+ *  new blob would overwrite that version's file. */
+function uniqueBlobKey(entry:LibraryEntry,n:number):string{
+  const used=new Set(entry.versions.map(v=>v.blobKey).filter(Boolean));
+  let key=n<=1?entry.id:`${entry.id}@v${n}`;
+  for(let i=2;used.has(key);i++) key=`${n<=1?entry.id:`${entry.id}@v${n}`}#${i}`;
+  return key;
+}
 export function appendVersion(entry:LibraryEntry, file:{filename:string;originalSha256:string;derivativeSha256?:string|null;sizeBytes:number;format:string;note?:string}):
   {entry:LibraryEntry;duplicateOf:number|null}{
-  const dup=entry.versions.find(v=>v.originalSha256===file.originalSha256&&
-    (v.derivativeSha256??null)===(file.derivativeSha256??null));
+  const dup=entry.versions.find(v=>sameHash(v.originalSha256,file.originalSha256)&&
+    sameHash(v.derivativeSha256,file.derivativeSha256));
   if(dup) return {entry,duplicateOf:dup.version};
   const n=entry.versions.length+1;
   const v={version:n,filename:file.filename,originalSha256:file.originalSha256,
     derivativeSha256:file.derivativeSha256??null,sizeBytes:file.sizeBytes,format:file.format,
-    importedAt:new Date().toISOString(),blobKey:n<=1?entry.id:`${entry.id}@v${n}`,note:file.note??''};
+    importedAt:new Date().toISOString(),blobKey:uniqueBlobKey(entry,n),note:file.note??''};
   return {entry:{...entry,versions:[...entry.versions,v],currentVersion:n,updatedAt:new Date().toISOString()},duplicateOf:null};
 }
 
@@ -44,7 +57,7 @@ export interface UpsertResult { entries:LibraryEntry[]; entry:LibraryEntry;
   action:'created'|'duplicate'|'version-appended' }
 export function upsertImportedEntry(entries:LibraryEntry[],incoming:LibraryEntry):UpsertResult{
   const incVersion=incoming.versions[incoming.versions.length-1];
-  const idx=incVersion?entries.findIndex(e=>e.versions.some(v=>v.originalSha256===incVersion.originalSha256)):-1;
+  const idx=incVersion?entries.findIndex(e=>e.versions.some(v=>sameHash(v.originalSha256,incVersion.originalSha256))):-1;
   if(idx<0) return {entries:[...entries,incoming],entry:incoming,action:'created'};
   const existing=entries[idx];
   const appended=incVersion?appendVersion(existing,{filename:incVersion.filename,
@@ -424,11 +437,11 @@ export function parseManifest(data:unknown):ImportResult{
  *  moves only when new versions were appended. */
 export function mergeLibrary(current:LibraryEntry[],incoming:LibraryEntry[]):LibraryEntry[]{
   const result=current.map(e=>({...e,tags:[...e.tags],versions:e.versions.map(v=>({...v}))}));
-  const originalShas=(e:LibraryEntry)=>new Set(e.versions.map(v=>v.originalSha256));
+  const originalShas=(e:LibraryEntry)=>new Set(e.versions.map(v=>v.originalSha256.toLowerCase()));
   const idMap=new Map<string,string>(); // incoming id -> final id
   for(const inc of incoming){
     const incShas=originalShas(inc);
-    let idx=result.findIndex(e=>e.versions.some(v=>incShas.has(v.originalSha256)));
+    let idx=result.findIndex(e=>e.versions.some(v=>incShas.has(v.originalSha256.toLowerCase())));
     if(idx<0){
       const byId=result.findIndex(e=>e.id===inc.id);
       if(byId>=0){
@@ -442,7 +455,7 @@ export function mergeLibrary(current:LibraryEntry[],incoming:LibraryEntry[]):Lib
       const mergedVersions=[...ex.versions];
       let appended=false;
       for(const v of inc.versions)
-        if(!mergedVersions.some(x=>x.originalSha256===v.originalSha256&&x.derivativeSha256===v.derivativeSha256)){
+        if(!mergedVersions.some(x=>sameHash(x.originalSha256,v.originalSha256)&&sameHash(x.derivativeSha256,v.derivativeSha256))){
           mergedVersions.push({...v,version:mergedVersions.length+1}); appended=true;
         }
       result[idx]={...ex,

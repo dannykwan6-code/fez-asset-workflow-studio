@@ -138,3 +138,40 @@ re-driven in this change and is not claimed as verified here.
 - `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
 - UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
   in this round; only logic/storage-level tests were executed.
+
+### PR #2 review round 2 — REQUEST CHANGES addressed
+- **P1 duplicate-valid must be hash-verified:** `src/importer.ts` previously
+  judged an existing blob valid by `Blob.size` alone, so a same-size
+  corrupt IndexedDB blob blocked repair. Now the stored bytes are read and
+  their SHA-256 (`src/sha.ts`) must equal the version's `originalSha256`
+  for duplicate-valid (no rewrite, spy-proven in tests). Missing blob,
+  size mismatch, SHA-256 mismatch, or read/hash failure => backfill onto
+  the existing version (no new entry/version; entry ID, history, tags,
+  note, origin, pairing, provenance preserved — asserted before/after).
+  Read/hash failure is treated as "not proven valid" and repaired; a
+  backfill write failure still propagates.
+- **New regression tests** (`tests/import-blob-backfill.test.ts`, +2):
+  same-size corrupt blob backfilled with byte-exact/SHA-verified repair and
+  full metadata/history integrity assertions; simulated blob read failure
+  backfilled. Before fix: **2 failed / 4 passed**; after fix: **6/6 passed**.
+- **Adversarial self-review pass** (pre-push, third-round-reviewer mindset)
+  found and fixed 3 more in-scope holes, each proven by a failing test
+  first (3 failed / 9 passed before fix): uppercase stored
+  `originalSha256` failed to match on re-import (hash identity now
+  case-insensitive in upsert/append/merge); a recorded `blobKey` pointing
+  at another entry's blob would have been overwritten by backfill (now a
+  fresh owned key is allocated, other blob untouched; allocated keys also
+  cannot collide within an entry); a derivative-bearing version's blob
+  was verified against `originalSha256` instead of `derivativeSha256`.
+  Checked with no issue found (tests added): derivative-bearing current
+  version + original re-import leaves derivative version/blob untouched;
+  zero-byte file and `getBlob` returning `undefined`; second version with
+  empty `blobKey` backfills that version only and is idempotent after
+  repair; 2 MiB same-size corruption hash-detected; invalid recorded hash
+  never trusted and never crashes.
+- All round-1 malformed nested-field tests and other regression tests kept.
+- `npm test` — **105/105 passed** (66 manifest-integrity, 14
+  import-blob-backfill, 23 workflow, 2 MUSE-06 compat).
+- `npm run build` — succeeds (tsc + vite; pre-existing chunk-size warning).
+- UI flow (browser import/preview, MUSE-06 round-trip): **NOT TESTED**
+  in this round; no browser QA is claimed.
